@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Zevaux First Customer OS — design tokens.
+ *
+ * Brand palette (source of truth):
+ *   Primary   — Deep Navy     #0F172A → hsl(222 47% 11%)
+ *   Secondary — Emerald Green #10B981 → hsl(160 84% 39%)
+ *   Accent    — Sky Blue      #38BDF8 → hsl(199 92% 60%)
+ *
+ * Tokens are HSL channels (no hsl() wrapper) so Tailwind can compose them with
+ * opacity modifiers, e.g. bg-primary/80.
+ */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%; /* Deep Navy text on light */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 222 47% 11%; /* Deep Navy */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 160 84% 39%; /* Emerald Green */
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 199 92% 60%; /* Sky Blue */
+    --accent-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 160 84% 39%; /* mirrors Emerald */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 199 92% 60%; /* Sky Blue focus ring */
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 47% 11%; /* Deep Navy canvas */
+    --foreground: 210 40% 98%;
+
+    --card: 222 40% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 40% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%; /* invert: light surface on navy */
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 160 84% 39%;
+    --secondary-foreground: 222 47% 11%;
+
+    --accent: 199 92% 60%;
+    --accent-foreground: 222 47% 11%;
+
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --destructive: 0 63% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 222 47% 11%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    --border: 217 33% 22%;
+    --input: 217 33% 22%;
+    --ring: 199 92% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Utility: subtle grid backdrop for hero / empty states. */
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.4) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent;
+  }
+}
