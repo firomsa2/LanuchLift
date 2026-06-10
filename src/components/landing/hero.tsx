@@ -26,9 +26,9 @@ export function Hero() {
           className="mt-6 max-w-2xl animate-fade-up text-lg text-slate-300"
           style={{ animationDelay: "80ms" }}
         >
-          We don&apos;t sell marketing tools. LaunchLift helps founders, indie
-          hackers, and SaaS creators discover, contact, and convert their first
-          customers — in 30–60 days after launch.
+          We don&apos;t sell marketing tools. Tell us about your product and our
+          team discovers, contacts, and converts your first customers for you —
+          in 30–60 days after launch. You just track the progress.
         </p>
 
         <div

@@ -7,6 +7,8 @@ import { AlertCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SubmitButton } from "@/components/auth/submit-button";
+import { GoogleButton } from "@/components/auth/google-button";
+import { AuthDivider } from "@/components/auth/auth-divider";
 import { signUp, type AuthState } from "../actions";
 
 export default function SignUpPage() {
@@ -21,7 +23,12 @@ export default function SignUpPage() {
         Create your account — it takes less than a minute.
       </p>
 
-      <form action={formAction} className="mt-6 space-y-4">
+      <div className="mt-6">
+        <GoogleButton />
+      </div>
+      <AuthDivider />
+
+      <form action={formAction} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="full_name">Full name</Label>
           <Input id="full_name" name="full_name" required autoComplete="name" />

@@ -1,33 +1,33 @@
 const steps = [
   {
-    day: "Day 1",
-    title: "Sign up & add your product",
+    day: "Step 1",
+    title: "Sign up & submit your product",
     description:
-      "Tell us your product, pricing, and target market. We build your Product Summary and acquisition plan.",
+      "Fill out a short form about your product, your goal, and your budget. Takes two minutes.",
   },
   {
-    day: "Day 2",
-    title: "Generate your ICP",
+    day: "Step 2",
+    title: "We draft your plan",
     description:
-      "AI defines your ideal customer — who they are, what they struggle with, and what outcome they want.",
+      "The moment you submit, your step-by-step customer-acquisition plan is drafted and our team is notified.",
   },
   {
-    day: "Day 3",
-    title: "Find your lead sources",
+    day: "Step 3",
+    title: "Our team executes",
     description:
-      "We surface the exact communities, keywords, and audiences where your customers already gather.",
+      "We define your ICP, find where your customers gather, and run the outreach — so you don't have to.",
   },
   {
-    day: "Day 4–5",
-    title: "Launch your first outreach",
+    day: "Step 4",
+    title: "You track every step",
     description:
-      "Generate a personalized campaign with follow-ups and start your first conversations.",
+      "Watch progress live from your dashboard — what's done, what's in progress, and what's next.",
   },
   {
-    day: "Week 2+",
-    title: "Track replies → meetings → customers",
+    day: "30–60 days",
+    title: "Land customer #1",
     description:
-      "Move prospects through the pipeline. Book meetings. Land your first paying customer.",
+      "Replies turn into meetings, meetings turn into your first paying customer.",
   },
 ];
 

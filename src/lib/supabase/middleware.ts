@@ -40,7 +40,10 @@ export async function updateSession(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   const isAuthPage = pathname === "/sign-in" || pathname === "/sign-up";
-  const isProtected = pathname.startsWith("/dashboard");
+  const isProtected =
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/onboarding") ||
+    pathname.startsWith("/admin");
 
   if (!user && isProtected) {
     const url = request.nextUrl.clone();
@@ -55,6 +58,11 @@ export async function updateSession(request: NextRequest) {
     url.search = "";
     return NextResponse.redirect(url);
   }
+
+  // Note: role-based gating for /admin is enforced in src/app/admin/layout.tsx
+  // via requireRole('admin'). We intentionally do NOT re-check the role here —
+  // keeping a single source of truth avoids redirect loops where middleware
+  // and the page disagree about the user's role.
 
   return response;
 }

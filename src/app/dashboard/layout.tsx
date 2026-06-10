@@ -8,7 +8,8 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Middleware already guards this route; fetch the user for display.
+  // Middleware guards this route; fetch the user for display. Admins are
+  // redirected to /admin by the page dispatcher, so this shell is the client's.
   const supabase = await createClient();
   const {
     data: { user },
@@ -19,10 +20,10 @@ export default async function DashboardLayout({
 
   return (
     <div className="flex min-h-screen bg-muted/30">
-      <Sidebar />
+      <Sidebar variant="client" />
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar name={name} email={email} />
-        <MobileNav />
+        <Topbar name={name} email={email} notifications={[]} />
+        <MobileNav variant="client" />
         <main className="flex-1 p-4 md:p-6 lg:p-8">{children}</main>
       </div>
     </div>

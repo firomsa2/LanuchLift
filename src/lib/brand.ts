@@ -8,7 +8,7 @@ export const brand = {
   fullName: "LaunchLift First Customer OS",
   tagline: "From Launch Day to First Paying Customer",
   promise:
-    "We don't sell marketing tools. We help founders discover, contact, and convert their first customers.",
+    "We don't sell marketing tools. Our team discovers, contacts, and converts your first customers for you — you just track the progress.",
   colors: {
     primary: "#0F172A", // Deep Navy
     secondary: "#10B981", // Emerald Green

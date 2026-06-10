@@ -4,21 +4,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
-import { dashboardNav } from "@/lib/nav";
+import { clientNav, adminNav } from "@/lib/nav";
+
+const EXACT = new Set(["/dashboard", "/admin"]);
 
 /**
  * Compact horizontal nav shown below the topbar on small screens, where the
- * sidebar is hidden. Keeps every spec module reachable on mobile.
+ * sidebar is hidden.
  */
-export function MobileNav() {
+export function MobileNav({ variant }: { variant: "client" | "admin" }) {
   const pathname = usePathname();
+  const items = variant === "admin" ? adminNav : clientNav;
+
+  // A single nav item (client) doesn't need a horizontal scroller.
+  if (items.length <= 1) return null;
 
   return (
     <nav className="flex gap-1 overflow-x-auto border-b border-border bg-card px-2 py-2 lg:hidden">
-      {dashboardNav.map((item) => {
-        const active =
-          pathname === item.href ||
-          (item.href !== "/dashboard" && pathname.startsWith(item.href));
+      {items.map((item) => {
+        const active = EXACT.has(item.href)
+          ? pathname === item.href
+          : pathname === item.href || pathname.startsWith(item.href);
         return (
           <Link
             key={item.href}

@@ -8,12 +8,18 @@ import { AlertCircle, MailCheck } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SubmitButton } from "@/components/auth/submit-button";
+import { GoogleButton } from "@/components/auth/google-button";
+import { AuthDivider } from "@/components/auth/auth-divider";
 import { signIn, type AuthState } from "../actions";
 
 export default function SignInPage({
   searchParams,
 }: {
-  searchParams: Promise<{ redirect?: string; check_email?: string }>;
+  searchParams: Promise<{
+    redirect?: string;
+    check_email?: string;
+    error?: string;
+  }>;
 }) {
   const params = use(searchParams);
   const [state, formAction] = useActionState<AuthState, FormData>(signIn, null);
@@ -32,7 +38,21 @@ export default function SignInPage({
         </div>
       )}
 
-      <form action={formAction} className="mt-6 space-y-4">
+      {params.error && (
+        <div className="mt-6 flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+          <AlertCircle className="mt-0.5 size-4 shrink-0" />
+          {params.error === "google"
+            ? "Google sign-in couldn't start. Try again or use email."
+            : "Sign-in failed. Please try again."}
+        </div>
+      )}
+
+      <div className="mt-6">
+        <GoogleButton redirectTo={params.redirect ?? ""} />
+      </div>
+      <AuthDivider />
+
+      <form action={formAction} className="space-y-4">
         <input type="hidden" name="redirect" value={params.redirect ?? ""} />
 
         <div className="space-y-2">

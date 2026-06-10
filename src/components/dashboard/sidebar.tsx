@@ -4,25 +4,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
-import { dashboardNav } from "@/lib/nav";
+import { clientNav, adminNav } from "@/lib/nav";
 import { Logo } from "@/components/logo";
 
-export function Sidebar() {
+// Index routes that should match exactly, not by prefix.
+const EXACT = new Set(["/dashboard", "/admin"]);
+
+export function Sidebar({ variant }: { variant: "client" | "admin" }) {
   const pathname = usePathname();
+  const items = variant === "admin" ? adminNav : clientNav;
 
   return (
-    <aside className="hidden w-64 shrink-0 border-r border-border bg-card lg:flex lg:flex-col">
-      <div className="flex h-16 items-center border-b border-border px-6">
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-primary text-primary-foreground lg:flex">
+      <div className="flex h-16 items-center border-b border-white/10 px-6">
         <Link href="/" aria-label="Home">
-          <Logo />
+          <Logo variant="light" />
         </Link>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto p-3">
-        {dashboardNav.map((item) => {
-          const active =
-            pathname === item.href ||
-            (item.href !== "/dashboard" && pathname.startsWith(item.href));
+      <nav className="flex-1 space-y-1 p-3">
+        {items.map((item) => {
+          const active = EXACT.has(item.href)
+            ? pathname === item.href
+            : pathname === item.href || pathname.startsWith(item.href);
           return (
             <Link
               key={item.href}
@@ -30,8 +34,8 @@ export function Sidebar() {
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "bg-secondary/10 text-secondary"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  ? "bg-secondary text-secondary-foreground"
+                  : "text-slate-300 hover:bg-white/10 hover:text-white"
               )}
             >
               <item.icon className="size-4 shrink-0" />
@@ -41,11 +45,13 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="border-t border-border p-4">
-        <div className="rounded-lg bg-brand-gradient p-4 text-white">
-          <p className="text-sm font-semibold">Need a hand?</p>
-          <p className="mt-1 text-xs text-slate-300">
-            Our team reviews your ICP and outreach every week.
+      <div className="border-t border-white/10 p-4">
+        <div className="rounded-lg bg-white/5 p-4">
+          <p className="text-sm font-semibold text-white">
+            From Launch Day to First Customer
+          </p>
+          <p className="mt-1 text-xs text-slate-400">
+            Our team is on it — track every step here.
           </p>
         </div>
       </div>

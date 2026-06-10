@@ -1,12 +1,9 @@
 import {
   LayoutDashboard,
-  Package,
-  Target,
-  Compass,
-  Send,
+  Inbox,
+  Briefcase,
   Users,
-  KanbanSquare,
-  Gift,
+  UserPlus,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,56 +15,46 @@ export type NavItem = {
 };
 
 /**
- * Dashboard modules — mirrors the "Dashboard Structure" section of the
- * product spec. Order matches the founder's weekly workflow.
+ * Client navigation — a client only sees their status tracker. The done-for-you
+ * service does the rest; they don't operate anything.
  */
-export const dashboardNav: NavItem[] = [
+export const clientNav: NavItem[] = [
   {
-    title: "Overview",
+    title: "My Plan",
     href: "/dashboard",
     icon: LayoutDashboard,
-    description: "Quick view of your acquisition progress.",
+    description: "Track your team's progress to customer #1.",
+  },
+];
+
+/**
+ * Admin/team navigation — everything centers on working incoming client
+ * requests. Opening a request leads to its workspace (steps + AI agent), so
+ * the old standalone tool pages are no longer top-level nav.
+ */
+export const adminNav: NavItem[] = [
+  {
+    title: "Inbox",
+    href: "/admin",
+    icon: Inbox,
+    description: "New & unassigned client requests.",
   },
   {
-    title: "Product Profile",
-    href: "/dashboard/product",
-    icon: Package,
-    description: "Tell us about your product so we can position it.",
+    title: "My Work",
+    href: "/admin/my-work",
+    icon: Briefcase,
+    description: "Requests assigned to you.",
   },
   {
-    title: "ICP Builder",
-    href: "/dashboard/icp",
-    icon: Target,
-    description: "Define your ideal customer profile.",
-  },
-  {
-    title: "Customer Discovery",
-    href: "/dashboard/discovery",
-    icon: Compass,
-    description: "Find where your customers already hang out.",
-  },
-  {
-    title: "Outreach Generator",
-    href: "/dashboard/outreach",
-    icon: Send,
-    description: "Generate cold email, DM, and community campaigns.",
-  },
-  {
-    title: "Lead Management",
-    href: "/dashboard/leads",
+    title: "All Clients",
+    href: "/admin/clients",
     icon: Users,
-    description: "Store, tag, and track every prospect.",
+    description: "Every client request.",
   },
   {
-    title: "CRM Pipeline",
-    href: "/dashboard/pipeline",
-    icon: KanbanSquare,
-    description: "Drag prospects from new lead to paying customer.",
-  },
-  {
-    title: "Referrals",
-    href: "/dashboard/referrals",
-    icon: Gift,
-    description: "Invite founders and earn rewards.",
+    title: "Invite Team",
+    href: "/admin/invites",
+    icon: UserPlus,
+    description: "Invite teammates as admins.",
   },
 ];

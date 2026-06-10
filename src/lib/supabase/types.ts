@@ -7,34 +7,8 @@
  */
 
 export type AppPlan = "free" | "starter" | "pro";
-export type AppRole = "founder" | "admin";
-export type PricingModel = "free" | "one_time" | "subscription" | "usage_based";
-export type DiscoveryChannel =
-  | "linkedin"
-  | "reddit"
-  | "twitter"
-  | "facebook"
-  | "discord"
-  | "slack"
-  | "producthunt";
-export type ProspectStatus =
-  | "new"
-  | "contacted"
-  | "replied"
-  | "interested"
-  | "meeting_scheduled"
-  | "customer"
-  | "lost";
-export type CampaignType =
-  | "cold_email"
-  | "linkedin_message"
-  | "twitter_dm"
-  | "reddit_message"
-  | "community_intro";
-export type MessageKind = "first" | "follow_up_1" | "follow_up_2" | "follow_up_3";
-export type TaskStatus = "todo" | "in_progress" | "done";
-export type ReferralReward = "free_month" | "credits" | "cash_commission";
-export type ReferralStatus = "pending" | "active" | "rewarded" | "expired";
+// 'founder' is legacy (migrated to 'admin' in 0004); kept so old rows type-check.
+export type AppRole = "founder" | "admin" | "client";
 
 export interface Profile {
   id: string;
@@ -48,124 +22,62 @@ export interface Profile {
   updated_at: string;
 }
 
-export interface Product {
+// ─────────────────────────────────────────────────────────────
+// Service model (0004_service_model.sql + 0005_request_workspace.sql)
+// ─────────────────────────────────────────────────────────────
+
+export type IntakeStatus = "new" | "drafting" | "in_progress" | "delivered";
+export type PlanStepStatus = "pending" | "in_progress" | "done";
+
+export interface ClientIntake {
   id: string;
-  user_id: string;
-  name: string;
-  website_url: string | null;
+  client_id: string;
+  product_name: string;
+  website: string | null;
   description: string | null;
-  industry: string | null;
-  pricing_model: PricingModel | null;
-  monthly_price: number | null;
-  target_market: string | null;
-  competitors: string[] | null;
-  launch_date: string | null;
-  summary: string | null;
-  acquisition_plan: string | null;
+  goals: string | null;
+  budget: string | null;
+  status: IntakeStatus;
+  assigned_admin_id: string | null;
   created_at: string;
   updated_at: string;
 }
 
-export interface Icp {
+export interface PlanStep {
   id: string;
-  user_id: string;
-  product_id: string | null;
-  persona: string | null;
-  industry: string | null;
-  job_titles: string[] | null;
-  company_sizes: string[] | null;
-  geographies: string[] | null;
-  pain_points: string[] | null;
-  desired_outcomes: string[] | null;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface LeadSource {
-  id: string;
-  user_id: string;
-  icp_id: string | null;
-  channel: DiscoveryChannel;
-  label: string;
-  url: string | null;
-  keywords: string[] | null;
-  notes: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface Prospect {
-  id: string;
-  user_id: string;
-  name: string;
-  company: string | null;
-  position: string | null;
-  email: string | null;
-  linkedin_url: string | null;
-  source: string | null;
-  status: ProspectStatus;
-  notes: string | null;
-  tags: string[] | null;
-  pipeline_stage_id: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface Campaign {
-  id: string;
-  user_id: string;
-  product_id: string | null;
-  name: string;
-  type: CampaignType;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface Message {
-  id: string;
-  user_id: string;
-  campaign_id: string;
-  kind: MessageKind;
-  body: string;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface PipelineStage {
-  id: string;
-  user_id: string;
-  name: string;
+  intake_id: string;
   position: number;
-  created_at: string;
-}
-
-export interface Task {
-  id: string;
-  user_id: string;
   title: string;
   description: string | null;
-  status: TaskStatus;
-  due_date: string | null;
+  status: PlanStepStatus;
+  notes: string | null;
   created_at: string;
   updated_at: string;
 }
 
-export interface Referral {
+export interface AgentMessage {
   id: string;
-  referrer_id: string;
-  referee_id: string | null;
-  referee_email: string | null;
-  status: ReferralStatus;
-  reward_type: ReferralReward | null;
-  reward_amount: number | null;
+  intake_id: string;
+  role: "user" | "assistant";
+  content: string;
   created_at: string;
-  updated_at: string;
 }
 
-export interface ActivityLog {
+export interface Notification {
   id: string;
-  user_id: string;
+  recipient_id: string;
   type: string;
   payload: Record<string, unknown>;
-  occurred_at: string;
+  read_at: string | null;
+  created_at: string;
+}
+
+export interface AdminInvite {
+  id: string;
+  email: string;
+  token: string;
+  invited_by: string | null;
+  accepted_at: string | null;
+  expires_at: string;
+  created_at: string;
 }
